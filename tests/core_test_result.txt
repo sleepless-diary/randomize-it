@@ -1,0 +1,289 @@
+PASS test API exposed
+AE 26.0x67 settingsGroup=RandomizeIt_TEST_1798435149648
+--- RNG / serializer / palette / persistence ---
+PASS same seed same RNG sequence
+PASS RNG output in [0,1)
+PASS different seed differs
+PASS zero seed falls back safely
+PASS minus offset sign/range
+PASS alternate direction by layer sequence
+PASS reverse alternate direction
+PASS config serialize/parse round trip
+PASS complex JSON round trip
+PASS parsed config structure
+PASS normalize invalid enum/seed
+PASS normalize row values
+PASS palette has 15 presets / 6 modes
+PASS every palette preset returns 5 hex colors
+PASS every palette mode returns 5 colors
+PASS palette deterministic by seed+group
+PASS palette group changes result
+PASS palette locked slot preserved
+PASS fixed hue palette returns colors
+  hue color 0=#188B3C h=139
+  hue color 1=#17C487 h=159
+  hue color 2=#3DD6D3 h=179
+  hue color 3=#71BADB h=199
+  hue color 4=#9BB7E8 h=218
+PASS fixed hue colors available
+PASS tests use isolated settings group
+PASS config settings round trip
+PASS config settings row fields
+PASS config settings motion fields
+PASS config settings palette colors
+PASS save preset new
+PASS save preset second
+PASS preset store has two items
+PASS preset config stored
+PASS preset palette colors stored
+PASS overwrite existing preset flagged
+PASS preset overwritten
+PASS delete preset
+PASS preset store after delete
+PASS preset not aliased to runtime config
+--- setup static comp ---
+  comp layers=9 L2D idx=9 L3D idx=8
+PASS propPath distinguishes two fills
+PASS propPath contains matchName
+PASS solid layer detection
+--- static: base mode fixed seed + reproducibility ---
+PASS record base static pos
+PASS base status ok after record
+PASS static pos apply no error
+PASS static pos applied 2 targets
+PASS 2D position within base range
+PASS 2D position Z untouched
+PASS 3D position within base range
+PASS 3D position Z actually changes
+PASS fixed seed retained
+PASS base+fixed seed repeat is identical
+PASS no errors in repeat
+--- static: base non-cumulative with unfixed seed ---
+PASS unfixed apply draws new seed
+PASS stats reports used seed
+PASS first unfixed apply within base range
+PASS second unfixed apply draws another seed
+PASS second apply still around base (no drift)
+--- static: overlay accumulates ---
+PASS overlay plus moves each apply
+PASS fixed-seed overlay repeats same offset (cumulative drift)
+PASS overlay untouched Y
+PASS overlay applied stats
+--- static: axis modes uniform/single + directions + scale/opacity ---
+PASS uniform apply no error
+PASS uniform 2D uses same offset X/Y
+PASS uniform 3D uses same offset XYZ
+PASS single apply no error
+PASS single axis 2D changes exactly one axis, Z untouched
+PASS single axis 3D changes exactly one axis
+PASS single axis within its per-axis range
+PASS alt direction by layer order (+,-)
+PASS altRev direction by layer order (-,+)
+PASS 2D scale relative percent within range
+PASS 2D scale Z untouched
+PASS 3D scale relative percent within range
+PASS 3D scale Z changes
+PASS opacity clamped 0..100 (minus)
+PASS opacity minus moves down
+PASS opacity clamped at 100 (plus)
+PASS zero-range position row does nothing
+PASS other enabled row still applies
+--- static: keyed properties are skipped, never setValue ---
+PASS keyed skip apply no error
+PASS one keyed position property skipped (got 1)
+PASS keyed position keys untouched
+PASS keyed position key times untouched
+PASS static sibling property still changed
+PASS all-keyed layers produce skipped count and no change
+PASS all-keyed keys unchanged
+PASS keyed shape fills skipped in static
+PASS keyed shape fill keys unchanged
+--- static: solid / shared solid / shape colors channel ---
+PASS solid color apply stats
+PASS solid color channel within range
+PASS solid color changed
+PASS shared solid source processed once (applied=1)
+PASS shared solid color same on both layers
+PASS shared solid color changed
+PASS shape fill/fill/stroke all applied
+PASS fill1 channel within range, alpha preserved
+PASS fill2 channel within range, alpha preserved
+PASS stroke channel within range, alpha preserved
+PASS base+fixed seed color repeat identical
+--- static: palette colors, sequence, lock, no auto reroll ---
+PASS palette apply no errors
+PASS palette first layer gets color1 (fill1)
+PASS palette same layer same color (fill2)
+PASS palette same layer same color (stroke)
+PASS palette second layer cycles to color2
+PASS palette colors not rerolled by apply
+PASS palette group not advanced by apply
+PASS palette roll advances group
+PASS palette roll keeps locked color
+PASS palette roll changes unlocked colors
+PASS random palette assignment deterministic with same seed
+--- static: time duration / start / clamp / source limit ---
+PASS duration apply stats
+PASS duration keeps inPoint
+PASS duration only changes outPoint within range
+PASS duration does not move keyframes
+PASS duration base+fixed seed repeat identical
+PASS duration clamped to comp.duration
+PASS duration clamp counted
+PASS duration stays at least 1 frame
+PASS min duration clamp counted
+PASS start shifts by [0,8] frames
+PASS start shifts inPoint/outPoint by delta
+PASS start keeps duration
+PASS start shifts keyframe times
+PASS start clamped so inPoint >= 0
+PASS start clamp counted
+PASS duration clamped by source duration
+PASS source limit clamp counted
+  precomp out=1 srcDur=1 clamped=1
+--- static: errors, auto base, allLayers robustness ---
+PASS missing comp returns no-comp
+PASS no selected layers returns no-layers
+PASS no active range returns no-range
+PASS base not current before first apply
+PASS first apply auto-records base and applies
+PASS first apply random around auto-recorded current value
+PASS base current after auto-record apply
+PASS same binding reuses auto-recorded base
+PASS base stale after selection change
+PASS selection change auto-records base for new selection and applies
+PASS auto-recorded 2D base around current values
+PASS auto-recorded 3D base around current values
+PASS base current after selection-change auto apply
+PASS base ok before action switch
+PASS base stale after action switch
+PASS base ok again with matching action
+PASS record base allLayers with camera/light/text
+PASS allLayers apply with camera/light/text no errors (errors=0)
+PASS no locked skip in basic comp
+--- static: base records all categories, enable rows later ---
+PASS record base with only position row enabled
+PASS base still valid after enabling other rows
+PASS enabled-later rows apply using recorded base
+PASS enabled-later time row applies using recorded time base
+--- setup keys comp + keyframe position ---
+PASS keys pos apply no error
+PASS keys pos changed 3 selected keys (got 3)
+PASS unselected key untouched
+PASS 2D selected key within range, Z untouched
+PASS 3D keys within range
+PASS other property key untouched
+--- keys: base mode repeat + disabled/unsupported/no-keys/no-range ---
+PASS record base for keys
+PASS keys base+fixed seed repeat identical
+PASS keys fixed seed retained
+PASS keys base stale after selected key change
+PASS selected key of disabled category skipped
+PASS skipped disabled category reported
+PASS disabled category key unchanged
+PASS unsupported keyframe property skipped
+PASS unsupported property name captured
+PASS no selected keys returns no-keys
+PASS keys without active range returns no-range
+PASS keys apply auto-records base and applies
+PASS keys auto-recorded base used for current key
+PASS keys base current after auto-record apply
+--- keys: 3D rotation uniform/single, scale, opacity, shape colors ---
+PASS uniform rotation keys changed
+PASS uniform rotation shares offset across X/Y/Z keys
+PASS uniform rotation offset within range
+PASS single rotation on keys changes exactly one axis
+PASS scale keys changed
+PASS 2D scale keys relative %, Z untouched
+PASS 3D scale keys relative %
+PASS opacity key within range and clamped
+PASS shape fill color key changed
+PASS shape fill color key within range, alpha preserved
+PASS shape color keys base+fixed seed repeat identical
+--- setup newkey comp ---
+  N1 keys=2 comp.time=0.52 N3 sep=true
+--- newkey: insert / overwrite / non-target keys untouched ---
+PASS newkey inserted one key
+PASS newkey adds key at current time (numKeys=3)
+PASS key exists at comp.time
+PASS new key within range of pre-value
+PASS other keys untouched by insertion
+PASS overwrite apply stats
+PASS overwrite does not add key (numKeys=3)
+PASS existing key overwritten
+PASS overwritten key within range
+--- newkey: motion restore original/current/reverse/zero frames ---
+PASS restore creates random + restore keys
+PASS keys exist at current and restore times
+PASS restore original writes pre-restore-frame value
+PASS random key within range of so
+PASS restore current writes pre-current-time value
+PASS reverse places restore key at current - N frames
+PASS reverse still creates current key
+PASS restore with 0 frames rejected
+PASS N=0 rejection leaves no keys
+PASS single-key newkey has no restore key
+--- newkey: base mode, 3D, separated dims, scale, colors, allLayers ---
+PASS record base for newkey at current time
+PASS newkey base random around recorded base
+PASS newkey base+fixed seed repeat identical
+PASS newkey base stale after time change
+PASS newkey auto-records base at new time and applies
+PASS newkey auto base centered on value at new time
+PASS newkey base current after auto-record apply
+PASS newkey 3D position creates one 3-axis key (keys=1)
+PASS 3D newkey within ranges
+PASS separated position creates keys on X/Y followers (keys=2)
+PASS followers have keys at current time
+PASS separated followers within range
+PASS separated followers key at current time
+PASS newkey scale relative percent, 2D Z untouched
+PASS newkey shape colors creates keys for fill1/fill2 (keys=2)
+PASS shape fill key at current time
+PASS newkey shape color within range, alpha preserved
+PASS newkey solid-only target is not an active range
+PASS newkey allLayers operates on multiple layers (layers=5)
+PASS newkey allLayers no errors
+--- order: layer order shuffle, base restore, reproducibility, locked ---
+PASS order applied to 3 selected layers
+PASS order apply also applied property rows
+PASS unselected layers stay in their slots
+PASS layer order changed for the fixed test seed
+PASS layer ids remain stable across reorder
+PASS base remains current after layer shuffle
+PASS base+fixed seed reproduces identical layer order
+PASS base order restored before property randomization
+PASS base still current after repeated order apply
+PASS locked layer excluded from order targets
+PASS locked layer stays in its slot
+PASS layer count unchanged by order shuffle
+--- palette in keys and newkey actions ---
+PASS keys palette applied to selected fill keys
+PASS top layer selected key gets palette color 1, alpha preserved
+PASS second layer selected key gets palette color 2, alpha preserved
+PASS unselected color key untouched by palette keys
+PASS keys palette apply does not reroll palette
+PASS newkey palette creates keys for both fills on both layers
+PASS newkey palette keys exist at current time
+PASS top layer new color keys share palette color 1 and keep alpha
+PASS second layer new color keys share palette color 2 and keep alpha
+PASS newkey palette apply does not reroll palette
+--- text color: static channel/palette, base repeat, keyed skip, keyframe actions ignore ---
+PASS text color channel apply stats
+PASS text fill color channel within range
+PASS text content preserved when color changes
+PASS text color base apply succeeds
+PASS text color base within range
+PASS text color base+fixed seed repeat identical
+PASS text color from palette uses layer color
+PASS newkey ignores text-only color target
+PASS static text color skips keyed source text
+PASS keyed source text fill color untouched
+--- performance: 50 layers with regular attributes ---
+PASS 50 layers record base
+  50 layers apply ms=40 applied=250 time=43 errors=0
+PASS 50 layers apply no errors
+PASS 50 layers applied all regular attributes
+PASS 50 layers time changes counted within range
+PASS 50 layers apply within 2 seconds (ms=40)
+--- result: ALL PASS (passes=255) ---

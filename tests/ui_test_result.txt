@@ -1,0 +1,120 @@
+ui test start
+eval engine...
+PASS UI API exposed
+AE 26.0x67
+showing window...
+window show error: Error: 在需要数字、数组或属性的位置找到类型为“Bounds”的对象 line=79
+PASS window title
+PASS help text present
+PASS no messages on load
+activeItem=UI_TEST selectedLayers=2
+PASS selection count text shows 2 layers: 选区：2 图层 / 0 属性 / 0 关键帧
+PASS apply button label static
+PASS static hint
+PASS motion group hidden for static
+PASS time enabled for static
+PASS solid target enabled for static
+PASS text target enabled for static
+PASS palette source enabled for static
+PASS auto apply enabled for static+base
+PASS pos row checkbox synced
+PASS range edits synced
+PASS record-base button removed
+PASS base status says it will auto-record before first apply
+PASS order section starts collapsed
+PASS order section toggles open
+PASS order section toggles closed
+PASS order checkbox writes config
+PASS order checkbox back to off
+PASS static apply no alerts
+PASS UI apply changed L1 within range
+PASS UI apply changed L2 within range, 2D Z untouched
+PASS result text after static apply: 已修改 2 处（2 图层）
+PASS fixed seed remains 1111
+PASS first apply auto-recorded base status
+static apply section done
+PASS action radio switches to keys
+PASS allLayers disabled for keys
+PASS time disabled for keys
+PASS solid disabled for keys
+PASS text target disabled for keys
+PASS palette source enabled for keys
+PASS motion group hidden for keys
+PASS apply button label keys
+PASS keys hint
+PASS auto apply disabled for keys
+PASS action radio switches to newkey
+PASS motion group visible for newkey
+PASS allLayers enabled for newkey
+PASS solid disabled for newkey
+PASS text target disabled for newkey
+PASS palette source enabled for newkey
+PASS apply button label newkey
+PASS motion restore checkbox enabled for newkey
+PASS action radio back to static
+PASS static re-enables time/solid
+PASS auto apply re-enabled for static+base
+PASS method radio switches to overlay
+PASS auto apply disabled for overlay
+PASS base status shows overlay unused
+PASS method radio back to base
+PASS auto apply re-enabled for base
+action switching section done
+PASS axis mode uniform via UI
+PASS uniform hides axis fields, shows one range
+PASS quick adjust uniform shows single slider
+PASS quick single value synced
+axis mode section done
+PASS separate shows axis fields
+PASS quick adjust separate shows axis sliders
+PASS quick test starts with stale/pending base after selection change
+PASS quick slider written to config x=25
+PASS quick slider mirrors to main edit
+PASS quick release changed X within new range
+PASS quick release only touched position
+PASS quick report text: 快速调节·位置：已修改 1 处
+PASS quick release no alerts
+PASS quick release fixed seed unchanged
+PASS quick release auto-recorded base
+PASS quick edit updates config y=30
+PASS quick edit keeps other rows
+PASS quick edit leaves report text unchanged
+PASS quick edit does not apply
+quick adjust section done
+PASS source palette selected
+PASS palette group visible when source palette
+PASS palette has 5 colors
+PASS swatch texts match palette colors
+PASS lock toggle locks color
+PASS lock toggle unlocks color
+PASS reroll advances palette group
+PASS reroll changes colors
+PASS swatch refresh after reroll
+PASS palette mode via UI
+PASS palette strength slider -> 0.5
+PASS palette hue fixed 180
+PASS hue slider enabled when fixed
+PASS source channel hides palette group
+palette section done
+PASS seed button changes seed
+PASS seed edit shows new seed
+PASS manual seed edit applies
+PASS manual seed normalized in edit
+seed section done
+PASS time header toggles state
+PASS time content visibility follows state
+PASS time header arrow text
+PASS time header toggles back
+time fold section done
+PASS save preset opens prompt
+PASS saved preset appears in dropdown
+PASS save preset result text
+PASS loading preset restores action and seed
+PASS load preset report
+PASS delete preset asks confirmation
+PASS deleted preset removed from dropdown
+preset section done
+PASS no-layers alert captured
+PASS no-layers leaves not-modified status
+PASS swatch brush created
+--- result: ALL PASS (passes=105) ---
